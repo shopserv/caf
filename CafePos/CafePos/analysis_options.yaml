@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # В POS много async-диалогов с SnackBar, где виджет защищён if(!mounted).
+    # Линтер иногда не понимает охрану через context.read<AppState>() и
+    # Navigator.pop в другом frame — поэтому info-шум глушим,
+    # критические ошибки остаются error.
+    use_build_context_synchronously: ignore
+
+linter:
+  rules:

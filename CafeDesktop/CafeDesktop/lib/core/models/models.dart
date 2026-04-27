@@ -1,0 +1,13 @@
+// Barrel-экспорт моделей: import 'package:flutter_cafeos/core/models/models.dart';
+export 'debt.dart';
+export 'employee.dart';
+export 'expense.dart';
+export 'finance_transaction.dart';
+export 'menu_item.dart';
+export 'money.dart';
+export 'order.dart';
+export 'promotion.dart';
+export 'receipt.dart';
+export 'report.dart';
+export 'stock_item.dart';
+export 'table_info.dart';
