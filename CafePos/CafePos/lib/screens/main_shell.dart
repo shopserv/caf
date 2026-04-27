@@ -187,6 +187,13 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
+    // Подписываемся на смену темы — без этого при переключении
+    // AppThemeController.set() обновляет AppColors.*, но MainShell
+    // не перерисовывается, пока не сработает другой notifyListeners
+    // (например, refresh). Теперь смена темы мгновенно перерисовывает
+    // верхнюю панель, нижнюю навигацию и текущий экран.
+    context.watch<AppThemeController>();
+
     final visible = _visibleNav;
     if (visible.isEmpty) {
       return Scaffold(
