@@ -43,16 +43,8 @@ class _CafeosAppState extends ConsumerState<CafeosApp> with WindowListener {
   /// как «программа сама уменьшилась».
   @override
   void onWindowRestore() async {
-    if (!_isDesktop) return;
     try {
-      // Небольшая задержка — даём WM завершить анимацию восстановления,
-      // иначе setFullScreen(true) может «проглотиться» на некоторых
-      // версиях Windows (особенно при Alt+Tab или клике по панели задач).
-      await Future<void>.delayed(const Duration(milliseconds: 150));
       await windowManager.setFullScreen(true);
-    } catch (_) {/* ignore */}
-    try {
-      await windowManager.focus();
     } catch (_) {/* ignore */}
   }
 
@@ -64,7 +56,7 @@ class _CafeosAppState extends ConsumerState<CafeosApp> with WindowListener {
     if (!_isDesktop) return;
     try {
       final fs = await windowManager.isFullScreen();
-      if (!fs && !(await windowManager.isMinimized())) {
+      if (!fs) {
         await windowManager.setFullScreen(true);
       }
     } catch (_) {/* ignore */}
